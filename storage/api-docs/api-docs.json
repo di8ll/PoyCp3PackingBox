@@ -1,0 +1,717 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "POY CP3 Packing API",
+        "description": "Dokumentasi API untuk Packing POY",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://10.1.100.207:8086/",
+            "description": "Local server"
+        }
+    ],
+    "paths": {
+        "/api/poy-transactions/test-connection": {
+            "get": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Test connection to POY Transactions API",
+                "operationId": "405adcf87fd54f18d8392bf0c383cc23",
+                "responses": {
+                    "200": {
+                        "description": "Connection successful"
+                    },
+                    "500": {
+                        "description": "Connection failed"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions/merge": {
+            "get": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Get list of MERGE codes",
+                "operationId": "f870d196570c461c5eccbdfefeb17cc5",
+                "parameters": [
+                    {
+                        "name": "box_no",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of merge codes"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions": {
+            "get": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Get list of POY transactions with pagination",
+                "operationId": "282d77fa57d9c199950f9aea343124cb",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of transactions"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions/count": {
+            "get": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Get total bobbin count in a tracking box",
+                "operationId": "e8d6923cf9abddbc148a9d963651c412",
+                "parameters": [
+                    {
+                        "name": "box_no",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Total bobbin in box"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions/boxes": {
+            "get": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Get tracking box data",
+                "description": "Menampilkan data box berdasarkan nomor box, termasuk informasi GRADE, MOCKNO, dan MERGE.",
+                "operationId": "7e1aa798a9964d07ae86a3ee3d981260",
+                "parameters": [
+                    {
+                        "name": "box_no",
+                        "in": "query",
+                        "description": "Nomor box yang ingin diperiksa",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "3D25166027"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Data box ditemukan"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions-fast": {
+            "post": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Insert new Packing Data for POY",
+                "operationId": "coba",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "tracking_box_no",
+                                    "qty",
+                                    "grade",
+                                    "bobbin"
+                                ],
+                                "properties": {
+                                    "tracking_box_no": {
+                                        "type": "string",
+                                        "example": "BX001"
+                                    },
+                                    "qty": {
+                                        "type": "integer",
+                                        "example": 6
+                                    },
+                                    "grade": {
+                                        "type": "string",
+                                        "enum": [
+                                            "AL",
+                                            "AM",
+                                            "AE",
+                                            "A",
+                                            "WS",
+                                            "SS",
+                                            "CL",
+                                            "CB",
+                                            "JL"
+                                        ]
+                                    },
+                                    "prob": {
+                                        "type": "string",
+                                        "example": "Broken Filament"
+                                    },
+                                    "bobbin": {
+                                        "type": "string",
+                                        "example": "152935226032002001I150/48/2/SZ/IM"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Data diterima, disimpan"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions-fastbaru": {
+            "post": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Insert new Packing Data for POY",
+                "operationId": "89cfd28350c1ece97851d81a49465733",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "tracking_box_no",
+                                    "qty",
+                                    "grade",
+                                    "bobbin"
+                                ],
+                                "properties": {
+                                    "tracking_box_no": {
+                                        "type": "string",
+                                        "example": "BX001"
+                                    },
+                                    "qty": {
+                                        "type": "integer",
+                                        "example": 6
+                                    },
+                                    "grade": {
+                                        "type": "string",
+                                        "enum": [
+                                            "AL",
+                                            "AM",
+                                            "AE",
+                                            "A",
+                                            "WS",
+                                            "SS",
+                                            "CL",
+                                            "CB",
+                                            "JL"
+                                        ]
+                                    },
+                                    "prob": {
+                                        "type": "string",
+                                        "example": "Broken Filament"
+                                    },
+                                    "bobbin": {
+                                        "type": "string",
+                                        "example": "1529303200200122601"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Data diterima, disimpan"
+                    },
+                    "422": {
+                        "description": "Validasi atau aturan bisnis gagal"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions-reprocess-fast-adv": {
+            "post": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Fast Reprocess Advanced (Optimized & Fast)",
+                "operationId": "6d8bc43a0a23c8637b78b0c21506712e",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "tracking_box_no",
+                                    "qty",
+                                    "grade",
+                                    "bobbin"
+                                ],
+                                "properties": {
+                                    "tracking_box_no": {
+                                        "type": "string",
+                                        "example": "3D25166027"
+                                    },
+                                    "qty": {
+                                        "type": "integer",
+                                        "example": 6
+                                    },
+                                    "grade": {
+                                        "type": "string",
+                                        "enum": [
+                                            "AL",
+                                            "AM",
+                                            "AE",
+                                            "A",
+                                            "WS",
+                                            "SS",
+                                            "CL",
+                                            "CB",
+                                            "JL"
+                                        ]
+                                    },
+                                    "prob": {
+                                        "type": "string",
+                                        "example": "Broken Filament"
+                                    },
+                                    "bobbin": {
+                                        "type": "string",
+                                        "example": "4364000501015259015"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Reprocess (update) / Insert sukses"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions-reprocess-fast": {
+            "post": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Fast Reprocess Bobbin POY",
+                "operationId": "d82b20e23c7b22ba4c5198fd3f1a0e1d",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "properties": {
+                                    "tracking_box_no": {
+                                        "type": "string",
+                                        "example": "3D25166027"
+                                    },
+                                    "qty": {
+                                        "type": "integer",
+                                        "example": 6
+                                    },
+                                    "grade": {
+                                        "type": "string",
+                                        "example": "A"
+                                    },
+                                    "bobbin": {
+                                        "type": "string",
+                                        "example": "152935226032002001I150/48/2/SZ/IM"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Reprocess sukses"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions-cp3/test-connection": {
+            "get": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Test connection to POY Transactions API",
+                "operationId": "a6a109311407fae7d35e4c9e45bb56cb",
+                "responses": {
+                    "200": {
+                        "description": "Connection successful"
+                    },
+                    "500": {
+                        "description": "Connection failed"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions-cp3/merge": {
+            "get": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Get list of MERGE codes",
+                "operationId": "f8d767b9e77ab411506aa8ab46405a81",
+                "parameters": [
+                    {
+                        "name": "box_no",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of merge codes"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions-cp3": {
+            "get": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Get list of POY transactions with pagination",
+                "operationId": "f95648ff9c1b17a702c64428e0e0d3a0",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of transactions"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions-cp3/count": {
+            "get": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Get total bobbin count in a tracking box",
+                "operationId": "8c76accb7884f00e8e1c675153db574d",
+                "parameters": [
+                    {
+                        "name": "box_no",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Total bobbin in box"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions-cp3/session": {
+            "get": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Cek marker sesi packing sebuah box",
+                "operationId": "3842f154b29236106a481f1855b53ac5",
+                "parameters": [
+                    {
+                        "name": "box_no",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Status sesi box"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Tandai sesi packing aktif untuk sebuah box",
+                "operationId": "a8dddb7e485c737cc6b330f997ffafbb",
+                "responses": {
+                    "200": {
+                        "description": "Sesi ditandai"
+                    },
+                    "409": {
+                        "description": "Box sedang dipakai sesi lain"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions-cp3/session/end": {
+            "post": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Akhiri / bersihkan marker sesi packing sebuah box",
+                "operationId": "35c0326b4ee9940a8fc9802002be5643",
+                "responses": {
+                    "200": {
+                        "description": "Sesi diakhiri"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions-cp3/boxes": {
+            "get": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Get tracking box data",
+                "description": "Menampilkan data box berdasarkan nomor box, termasuk informasi GRADE, MOCKNO, dan MERGE.",
+                "operationId": "aff054a67dafe8e3176b6457e4cf0bcd",
+                "parameters": [
+                    {
+                        "name": "box_no",
+                        "in": "query",
+                        "description": "Nomor box yang ingin diperiksa",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "3D25166027"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Data box ditemukan"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions-cp3-fastbaru": {
+            "post": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Insert new Packing Data for POY",
+                "operationId": "36c63eefd30c6246bdbf3a5569bdafc7",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "tracking_box_no",
+                                    "qty",
+                                    "grade",
+                                    "bobbin"
+                                ],
+                                "properties": {
+                                    "tracking_box_no": {
+                                        "type": "string",
+                                        "example": "BX001"
+                                    },
+                                    "qty": {
+                                        "type": "integer",
+                                        "example": 6
+                                    },
+                                    "grade": {
+                                        "type": "string",
+                                        "enum": [
+                                            "AL",
+                                            "AM",
+                                            "AE",
+                                            "A",
+                                            "WS",
+                                            "SS",
+                                            "CL",
+                                            "CB",
+                                            "JL"
+                                        ]
+                                    },
+                                    "prob": {
+                                        "type": "string",
+                                        "example": "Broken Filament"
+                                    },
+                                    "bobbin": {
+                                        "type": "string",
+                                        "example": "4347401610040101010"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Data diterima, disimpan"
+                    },
+                    "422": {
+                        "description": "Validasi atau aturan bisnis gagal"
+                    }
+                }
+            }
+        },
+        "/api/poy-transactions-cp3-reprocess-fast-adv": {
+            "post": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Fast Reprocess Advanced (Optimized & Fast)",
+                "operationId": "ffcfc15c84751cb427bddf4d2eeacb06",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "tracking_box_no",
+                                    "qty",
+                                    "grade",
+                                    "bobbin"
+                                ],
+                                "properties": {
+                                    "tracking_box_no": {
+                                        "type": "string",
+                                        "example": "3D25166027"
+                                    },
+                                    "qty": {
+                                        "type": "integer",
+                                        "example": 6
+                                    },
+                                    "grade": {
+                                        "type": "string",
+                                        "enum": [
+                                            "AL",
+                                            "AM",
+                                            "AE",
+                                            "A",
+                                            "WS",
+                                            "SS",
+                                            "CL",
+                                            "CB",
+                                            "JL"
+                                        ]
+                                    },
+                                    "prob": {
+                                        "type": "string",
+                                        "example": "Broken Filament"
+                                    },
+                                    "bobbin": {
+                                        "type": "string",
+                                        "example": "4364000501015259015"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Insert baru ATAU Reprocess (update box lama -> box baru) sukses"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "PoyTransaction",
+            "description": "PoyTransaction"
+        },
+        {
+            "name": "PoyTransactionBaru",
+            "description": "PoyTransactionBaru"
+        }
+    ]
+}
